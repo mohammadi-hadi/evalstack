@@ -72,7 +72,7 @@ is no arrow between them.
 
 ## What each one found
 
-Every row is from committed results in that repository, on named public data.
+Every row is from committed results in that repository. The Data column says what it ran on: a public dataset, a built test set, or an example bundled with the package.
 
 | Package | Data | Finding |
 |---|---|---|
@@ -92,7 +92,8 @@ Every row is from committed results in that repository, on named public data.
 
 ### Audit a judge panel, end to end
 
-This runs on committed data with four packages installed from PyPI. It is the
+This runs on trajectory-judge's committed verdicts with three packages installed from PyPI:
+judgepanel, calikit and abeval. It is the
 job behind the badge at the top of this page.
 
 ```bash
