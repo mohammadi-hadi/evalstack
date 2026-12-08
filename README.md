@@ -10,10 +10,10 @@
 </div>
 
 The evaluation libraries are one line of work rather than a collection. Each one
-takes a single way an evaluation can mislead you — a judge that reads position
+takes a single way an evaluation can mislead you (a judge that reads position
 instead of content, raters who never agreed in the first place, a leaderboard
 ordering models it cannot actually separate, an experiment readout that was
-broken before anyone ran a test — and turns it into a number with an interval
+broken before anyone ran a test) and turns it into a number with an interval
 around it.
 
 They are separate packages because they are used separately. This page is for
@@ -64,7 +64,7 @@ flowchart LR
 ```
 
 Two things in that picture are worth saying out loud. **abeval is where the
-offline branches meet** — both the judge path and the ranking path end in the
+offline branches meet**: both the judge path and the ranking path end in the
 same paired-significance question. **abkit is not downstream of abeval**: it
 reads per-unit exposure records from a live experiment, not per-item scores from
 an offline eval. They answer different questions about different data, so there
@@ -85,7 +85,7 @@ Every row is from committed results in that repository. The Data column says wha
 | **retainkit** | LoCoMo, 6 memory policies | At a 2,048-token budget a sliding window keeps the evidence for **7.7%** of questions; reading the question first and retrieving takes the same budget to **59.5%** |
 | **rankkit** | bundled click-log example | Counting clicks says the candidate loses by 0.124; correcting for position says it wins by 0.019. **The conclusion flips at eta = 0.94**, close enough to the assumed 1.0 that the verdict is an assumption |
 | **calikit** | bundled predictions | Temperature scaling takes ECE from **0.1290 to 0.0425** |
-| **abeval** | — | The statistics layer the others report through. No finding of its own |
+| **abeval** | n/a | The statistics layer the others report through. No finding of its own |
 | **explainkit** | bundled demo corpus, rationales implanted by construction | Swapping the top 3 words flips **1.00** of hostile verdicts under occlusion attributions and **0.20** under random scores for the same classifier; occlusion finds the implanted rationales at F1@3 **0.77** against **0.20** |
 
 ## Compose them
@@ -135,13 +135,13 @@ abeval compare majority_scored.jsonl panel_scored.jsonl --id-key item --metric y
 
 That last pair of results is why the whole chain matters. Any single step would
 have missed it. judgepanel is worth having because it names a broken judge
-without gold labels — not by aggregating better than counting votes, which on this panel it
+without gold labels, not by aggregating better than counting votes, which on this panel it
 does not do. You only find that out by carrying its output into calikit and
 abeval.
 
 **What is real and what is glue.** Steps 1, 2, 4 and 5 need no adaptation:
 `judgepanel` reads trajectory-judge's verdicts directly, and its `--labels-out`
-writes a field named `p`, which is what calikit wants. Step 3 is the glue —
+writes a field named `p`, which is what calikit wants. Step 3 is the glue:
 about thirty lines in [`examples/`](examples/), joining panel output to gold.
 One file comes out and both downstream tools read it unchanged.
 
@@ -221,7 +221,7 @@ runs the demo, with no `--json`.
 ## Limitations
 
 These are eleven packages, not one library. They version independently, they do
-not share a config format, and the interop between them is thin on purpose —
+not share a config format, and the interop between them is thin on purpose:
 two verified paths and one small join script. There is no framework here. If you
 want one of them, install one of them.
 
@@ -246,7 +246,7 @@ them. No audit has been run or published yet.
 
 ## Citing
 
-Cite the package you used — each has its own DOI, linked above. evalstack itself
+Cite the package you used. Each has its own DOI, linked above. evalstack itself
 is a description of work that lives elsewhere, so it has no DOI of its own.
 
 ## License
