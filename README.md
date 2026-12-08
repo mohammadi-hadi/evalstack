@@ -7,6 +7,8 @@
 
 *Eleven tools for measuring how model evaluation goes wrong, and what they each found.*
 
+By [Hadi Mohammadi](https://mohammadi.cv) · [all libraries on mohammadi.cv](https://mohammadi.cv/software/)
+
 </div>
 
 The evaluation libraries are one line of work rather than a collection. Each one
@@ -248,6 +250,8 @@ them. No audit has been run or published yet.
 
 Cite the package you used. Each has its own DOI, linked above. evalstack itself
 is a description of work that lives elsewhere, so it has no DOI of its own.
+
+Written by [Hadi Mohammadi](https://mohammadi.cv).
 
 ## License
 
