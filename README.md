@@ -77,7 +77,7 @@ Every row is from committed results in that repository, on named public data.
 | Package | Data | Finding |
 |---|---|---|
 | **judgekit** | 105 adversarial arithmetic pairs, both orders | `qwen2.5:14b` picks the answer presented first in **76.8%** of decisive verdicts; `aya-expanse:8b` does it **91.0%** of the time |
-| **judgepanel** | 400 agent trajectories, 5 judges, gold hidden | The flag-everything judge is exposed at estimated specificity **0.000** — with no gold labels — while a correlated pair agrees at kappa **0.962** and inflates both estimates |
+| **judgepanel** | 400 agent trajectories, 5 judges, gold hidden | The flag-everything judge is exposed at estimated specificity **0.000** with no gold labels. The step judge's catch rate comes out at **0.995** against a true **0.857**, because several judges miss the same fault type (promises invented in the reply) |
 | **trajectory-judge** | 400 agent runs: 100 correct, 300 with one planted fault each | On the 200 faults that leave the reply unchanged, the outcome-only judge flags their correct twins as often as the faulty runs. The step-rubric judge catches all **200** with no false alarm on the 100 correct runs, and **257 of 300** faults overall, but passes **41 of 50** invented promises |
 | **raterkit** | GoEmotions, 211,225 ratings, 82 raters | **27 of 28** emotions sit below the 0.667 reliability floor |
 | **arenakit** | LMArena, 106,134 votes, 55 models | **1 of 54** neighbouring pairs survives once all 54 comparisons are made at once. On MT-Bench, GPT-4 reverses **15.8%** of its verdicts when the answers swap places, and still reproduces the human ranking exactly (Kendall tau **+1.00**) |
@@ -114,7 +114,8 @@ judgepanel fit verdicts.jsonl \
 judgepanel agree verdicts.jsonl --item-key trajectory_id \
   --judge-key judge_id --label-key faulty
 #    -> step:qwen2.5:14b and selfcons3:qwen2.5:14b agree at kappa 0.962.
-#       They are one judge sampled twice, so their estimates prop each other up.
+#       Both miss the same faults (promises invented in the reply), so the
+#       panel puts the step judge's catch rate at 0.995 against a true 0.857.
 
 # 3. Join the panel's labels to gold, and score plain majority vote too.
 python examples/join_gold.py     panel_labels.jsonl trajectories.jsonl > panel_scored.jsonl
@@ -127,7 +128,7 @@ calikit audit panel_scored.jsonl
 
 # 5. Does the panel actually beat majority vote?
 abeval compare majority_scored.jsonl panel_scored.jsonl --id-key item --metric y
-#    -> 89.8% vs 89.5%, not significant. The modelling wins the diagnosis,
+#    -> 89.8% vs 89.5% (359 vs 358 of 400), not significant. The modelling wins the diagnosis,
 #       not the aggregate.
 ```
 
