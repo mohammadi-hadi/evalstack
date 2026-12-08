@@ -15,8 +15,8 @@ The evaluation libraries are one line of work rather than a collection. Each one
 takes a single way an evaluation can mislead you (a judge that reads position
 instead of content, raters who never agreed in the first place, a leaderboard
 ordering models it cannot actually separate, an experiment readout that was
-broken before anyone ran a test) and turns it into a number with an interval
-around it.
+broken before anyone ran a test) and turns it into a number, usually with an
+interval around it.
 
 They are separate packages because they are used separately. This page is for
 seeing how they fit together, and what each one turned up when it was pointed at
